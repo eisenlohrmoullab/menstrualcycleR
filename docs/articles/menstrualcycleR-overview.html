@@ -20,7 +20,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">menstrualcycleR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -1206,16 +1206,8 @@ and Irregular Time Series.”<br><em>Journal of Statistical Software</em>, <em>1
 <span>  centering <span class="op">=</span> <span class="st">"menses"</span>,</span>
 <span>  include_impute <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  y_scale <span class="op">=</span> <span class="st">"person-centered_roll"</span>, </span>
-<span>  se <span class="op">=</span> <span class="cn">T</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use `linewidth` instead.</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> The deprecated feature was likely used in the <span style="color: #0000BB;">menstrualcycleR</span> package.</span></span>
-<span><span class="co">#&gt;   Please report the issue at</span></span>
-<span><span class="co">#&gt;   <span style="color: #0000BB; font-style: italic;">&lt;https://github.com/eisenlohrmoullab/menstrualcycleR/issues&gt;</span>.</span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
-<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span></code></pre></div>
+<span>  se <span class="op">=</span> <span class="cn">TRUE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <p><code><a href="../reference/cycle_plot.html">cycle_plot()</a></code> returns a list with three components:</p>
 <ol style="list-style-type: decimal">
 <li>
@@ -1235,7 +1227,7 @@ and is used in “within-person” or “state-level” analyses.</p>
 <ol start="2" style="list-style-type: decimal">
 <li><p><strong>summary</strong>: A summary of the outcome variable at
 each 5% increment of the scaled cycle timeline. It also provides
-standard errors if <code>se = T</code> is included in the function
+standard errors if <code>se = TRUE</code> is included in the function
 parameters.</p></li>
 <li><p><strong>plot</strong>: A <code>ggplot2</code> object visualizing
 the trajectory of the symptom variable across the cycle.</p></li>
@@ -1300,7 +1292,7 @@ the trajectory of the symptom variable across the cycle.</p></li>
 <span>  centering <span class="op">=</span> <span class="st">"ovulation"</span>,</span>
 <span>  include_impute <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  y_scale <span class="op">=</span> <span class="st">"person-centered_roll"</span>, </span>
-<span>  se <span class="op">=</span> <span class="cn">T</span></span>
+<span>  se <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">cycle_plot_df_ov</span><span class="op">$</span><span class="va">plot</span></span>
@@ -1901,6 +1893,11 @@ plotting functions, but for now we will share the code below.</p>
 <span>  <span class="co"># Adding CI ribbon with translucent light grey color</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/geom_ribbon.html" class="external-link">geom_ribbon</a></span><span class="op">(</span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/aes.html" class="external-link">aes</a></span><span class="op">(</span>ymin <span class="op">=</span> <span class="va">conf.low</span>, ymax <span class="op">=</span> <span class="va">conf.high</span><span class="op">)</span>, fill <span class="op">=</span> <span class="st">"lightgrey"</span>, alpha <span class="op">=</span> <span class="fl">0.3</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggtheme.html" class="external-link">theme_minimal</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.</span></span>
+<span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use `linewidth` instead.</span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">This warning is displayed once per session.</span></span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">Call `lifecycle::last_lifecycle_warnings()` to see where this warning was</span></span></span>
+<span><span class="co">#&gt; <span style="color: #555555;">generated.</span></span></span>
 <span></span>
 <span><span class="co"># Print the plot</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">gamplot</span><span class="op">)</span></span></code></pre></div>
