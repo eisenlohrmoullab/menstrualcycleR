@@ -990,16 +990,8 @@ settings as:
 `  centering ``=`` ``"menses"``,`\
 `  include_impute ``=`` ``TRUE``,`\
 `  y_scale ``=`` ``"person-centered_roll"``, `\
-`  se ``=`` ``T`\
-`)`\
-`` #> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0. ``\
-`#> ``ℹ```  Please use `linewidth` instead. ``\
-`#> ``ℹ`` The deprecated feature was likely used in the ``menstrualcycleR`` package.`\
-`#>   Please report the issue at`\
-`#>   ``<https://github.com/eisenlohrmoullab/menstrualcycleR/issues>``.`\
-`#> ``This warning is displayed once per session.`\
-`#> ``` Call `lifecycle::last_lifecycle_warnings()` to see where this warning was ``\
-`#> ``generated.`
+`  se ``=`` ``TRUE`\
+`)`
 
 [`cycle_plot()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot.md)
 returns a list with three components:
@@ -1020,7 +1012,7 @@ much higher or lower they are compared to their normal, and is used in
 
 2.  **summary**: A summary of the outcome variable at each 5% increment
     of the scaled cycle timeline. It also provides standard errors if
-    `se = T` is included in the function parameters.
+    `se = TRUE` is included in the function parameters.
 
 3.  **plot**: A `ggplot2` object visualizing the trajectory of the
     symptom variable across the cycle.
@@ -1089,7 +1081,7 @@ Here is the same data, centered on ovulation.
 `  centering ``=`` ``"ovulation"``,`\
 `  include_impute ``=`` ``TRUE``,`\
 `  y_scale ``=`` ``"person-centered_roll"``, `\
-`  se ``=`` ``T`\
+`  se ``=`` ``TRUE`\
 `)`
 
 \
@@ -1658,6 +1650,11 @@ for now we will share the code below.
 `  ``# Adding CI ribbon with translucent light grey color`\
 `  `[`geom_ribbon`](https://ggplot2.tidyverse.org/reference/geom_ribbon.html)`(`[`aes`](https://ggplot2.tidyverse.org/reference/aes.html)`(``ymin ``=`` ``conf.low``, ymax ``=`` ``conf.high``)``, fill ``=`` ``"lightgrey"``, alpha ``=`` ``0.3``)`` ``+`\
 `  `[`theme_minimal`](https://ggplot2.tidyverse.org/reference/ggtheme.html)`(``)`\
+`` #> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0. ``\
+`#> ``ℹ```  Please use `linewidth` instead. ``\
+`#> ``This warning is displayed once per session.`\
+`#> ``` Call `lifecycle::last_lifecycle_warnings()` to see where this warning was ``\
+`#> ``generated.`\
 \
 `# Print the plot`\
 [`print`](https://rdrr.io/r/base/print.html)`(``gamplot``)`

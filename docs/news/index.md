@@ -1,5 +1,34 @@
 # Changelog
 
+## menstrualcycleR 1.1.1
+
+CRAN release: 2026-11-08
+
+CRAN resubmission. Three changes, all requested by the CRAN reviewer on
+2026-10-10; no scaled cycle-time value changes and no exported function
+changes behaviour.
+
+**The title no longer opens with “Tools for”.** `Title` is now
+“Phase-Aligned Cycle Time Scaling (PACTS) and Menstrual Cycle Analysis”.
+CRAN treats a leading “Tools for” as redundant, since every package is a
+set of tools.
+
+**`T` and `F` are written out as `TRUE` and `FALSE`.**
+[`cycle_plot()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot.md)’s
+`se` argument defaulted to `F`, which is what the reviewer saw in the
+help page, and
+[`cycle_plot_individual()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot_individual.md)
+passed `partial = T` to
+[`zoo::rollapply()`](https://rdrr.io/pkg/zoo/man/rollapply.html) in
+three places. `T` and `F` are ordinary variable names in R, not reserved
+words, so code that relies on them breaks for anyone who happens to have
+assigned them – which is why CRAN asks for the spelled-out forms. The
+“Getting Started” vignette’s `se = T` calls and its chunk options are
+spelled out too, since they are the code a reader copies.
+
+**No other change.** The default of `se` is still `FALSE` and every
+result is identical.
+
 ## menstrualcycleR 1.1.0
 
 ### New practice dataset: `cycledata_special`
@@ -86,6 +115,37 @@ only imputes an onset forward from a confirmed ovulation, so whenever
 that onset is a person’s first, a confirmed ovulation necessarily
 precedes it, which is the condition on which the leading rule declines.
 
+### Smaller fixes
+
+[`cycle_plot()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot.md)
+and
+[`cycle_plot_individual()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot_individual.md)
+passed `size` to their line layer, which ggplot2 deprecated in 3.4.0.
+Every call therefore printed a deprecation warning telling the user to
+report an issue against this package. Both now pass `linewidth`, and
+DESCRIPTION records the `ggplot2 (>= 3.4.0)` floor that `linewidth`
+needs. These were the only two `size` arguments in the plotting code, so
+nothing that legitimately still takes `size` (point and text sizes) is
+touched.
+
+[`cycle_plot_individual()`](https://menstrualcycler.clearlabresearch.com/reference/cycle_plot_individual.md)
+stopped with “No data found for ID x” in two quite different situations:
+when no row had that id at all, and when the participant had plenty of
+rows but none belonging to a numbered menses-to-menses cycle. The second
+is not missing data – it is a participant with no recorded menses onset,
+or none that closes a cycle – and the old message sent a reader looking
+for a data problem that was not there. The two cases now have separate
+messages, and the second names
+[`?cycledata_special`](https://menstrualcycler.clearlabresearch.com/reference/cycledata_special.md),
+which ships worked examples of both.
+
+The comment in `.github/workflows/R-CMD-check.yaml` claimed the
+vignettes’ build-time dependencies including `tidyverse` were declared
+in `Suggests`. `tidyverse` was dropped from `Suggests` for CRAN and is
+not needed: the vignette loads it only inside an `eval = FALSE` chunk
+that shows a reader what to install. Comment corrected; no configuration
+change.
+
 ### Packaging fixes
 
 [`pacts_scaling()`](https://menstrualcycler.clearlabresearch.com/reference/pacts_scaling.md)’s
@@ -137,9 +197,13 @@ began the diary in a luteal phase.
 
 ## menstrualcycleR 1.0.0
 
-First CRAN release. No scaled cycle-time values change and no exported
-function changes behavior – the major version marks the move to CRAN,
-not a break with 0.1.9. Code written against 0.1.9 runs unchanged.
+Prepared for CRAN, but **never submitted**: the packaging work below
+cleared the blockers, and 1.1.0 superseded this version before a
+submission was made, so CRAN has never carried 1.0.0. (Recorded here
+because this entry read “First CRAN release” until 2026-09-29, which was
+never true.) No scaled cycle-time values change and no exported function
+changes behavior – the major version marks readiness for CRAN, not a
+break with 0.1.9. Code written against 0.1.9 runs unchanged.
 
 ### Packaging for CRAN
 
@@ -247,7 +311,7 @@ name, separates them.
 
 - **[`launch_app()`](https://menstrualcycler.clearlabresearch.com/reference/launch_app.md)
   did not check for `writexl`.** The Shiny app calls
-  [`writexl::write_xlsx()`](https://docs.ropensci.org/writexl//reference/write_xlsx.html)
+  [`writexl::write_xlsx()`](https://docs.ropensci.org/writexl/reference/write_xlsx.html)
   for its download buttons and loads the package at startup, but
   `writexl` was declared nowhere and the dependency gate checked only
   `shinyjs` and `cpass`. A user holding both gated packages got a clean
