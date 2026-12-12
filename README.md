@@ -1,6 +1,7 @@
 # menstrualcycleR <img src="https://github.com/user-attachments/assets/0502430c-75d9-4fdb-9b59-f3bafd16bb9c" align="right" width="160" alt="menstrualcycleR logo">
 
 <!-- badges: start -->
+[![CRAN status](https://www.r-pkg.org/badges/version/menstrualcycleR)](https://CRAN.R-project.org/package=menstrualcycleR)
 [![R-CMD-check](https://github.com/eisenlohrmoullab/menstrualcycleR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/eisenlohrmoullab/menstrualcycleR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
@@ -10,10 +11,17 @@ be modeled as a continuous predictor.
 
 ## Install
 
+From CRAN (https://CRAN.R-project.org/package=menstrualcycleR), vignettes included:
+
 ```r
-install.packages("remotes")
-remotes::install_github("eisenlohrmoullab/menstrualcycleR", build_vignettes = TRUE)
+install.packages("menstrualcycleR")
 library(menstrualcycleR)
+```
+
+The development version is on GitHub:
+
+```r
+remotes::install_github("eisenlohrmoullab/menstrualcycleR", build_vignettes = TRUE)
 ```
 
 ## Quick start
