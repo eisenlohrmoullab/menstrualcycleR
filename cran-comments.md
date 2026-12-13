@@ -1,42 +1,15 @@
 # CRAN submission comments
 
-## Resubmission
+## Update
 
-This is a resubmission of a new package. Thank you for the review of 1.1.0 on
-2026-10-10. All three points are addressed in 1.1.1:
+This is an update to 1.1.1, on CRAN since 2026-11-08. It changes documentation
+and tests only:
 
-* **"Please omit the redundant 'Tools for' at the start of your title."** Done.
-  `Title` is now "Phase-Aligned Cycle Time Scaling (PACTS) and Menstrual Cycle
-  Analysis".
+* Install instructions and links now use the canonical CRAN URL.
+* One test file reuses identical results instead of recomputing them, which
+  roughly halves its run time. The same tests run.
 
-* **"Please write TRUE and FALSE instead of T and F."** Done, and swept across
-  the whole package rather than only the instance named. `cycle_plot()`'s `se`
-  argument defaulted to `F` (the occurrence shown in `man/cycle_plot.Rd`), and
-  `cycle_plot_individual()` passed `partial = T` to `zoo::rollapply()` in three
-  places. All are now `FALSE` / `TRUE`. The "Getting Started" vignette's `se = T`
-  calls, the prose that quotes them, and its chunk options are spelled out too,
-  since that is the code a reader copies. `grep` for a standalone `T` or `F` used
-  as a value now returns nothing in `R/`, `vignettes/`, `tests/` or `inst/`.
-
-* **"Please don't use 'T' or 'F' as vector names."** No object named `T` or `F`
-  is created anywhere in the package; the occurrences above were all uses of the
-  abbreviations as values.
-
-No scaled cycle-time value changes and no exported function changes behaviour.
-`se` still defaults to `FALSE`.
-
-## Submission
-
-This is a new submission. `menstrualcycleR` implements Phase-Aligned Cycle Time
-Scaling (PACTS), a method for placing menstrual cycle observations onto a
-continuous, phase-aligned timeline. The method is published in
-Nagpal et al. (2025), *Psychoneuroendocrinology*,
-<https://doi.org/10.1016/j.psyneuen.2025.107584>, and the DOI is cited in the
-DESCRIPTION Description field.
-
-No earlier version of this package has been on CRAN. It has been distributed from
-GitHub since January 2025; version numbers below 1.1.0 in `NEWS.md` are that
-history, not CRAN releases.
+No exported function changes behavior.
 
 ## R CMD check results
 
@@ -92,10 +65,6 @@ This is expected for a first submission.
   is spelled correctly. Likewise "PACTS", "menses", "ovulation", "periovulatory",
   "follicular", "luteal" and "cyclicity" are domain terms, spelled as intended.
 
-* **AI coding tools.** Claude Code was used for parts of this release, including the
-  packaging changes, the new "Preparing Your Data for PACTS" vignette, and the
-  `cycledata_special` example dataset with its tests. No AI tool was
-  used in the package's initial development. The decision to use these tools was made by
-  the maintainer, Dr. Tory Eisenlohr-Moul, who reviewed and approved every AI-assisted
-  change; the co-author's contributions predate all such use. This is disclosed in the
-  README and NEWS and marked in the git history. No AI system is listed in `Authors@R`.
+* **AI coding tools.** Claude Code was used for this update. The maintainer,
+  Dr. Tory Eisenlohr-Moul, reviewed and approved every change. No AI system is
+  listed in `Authors@R`.
