@@ -27,3 +27,15 @@ Cycle Time Scaling (PACTS) with the menstrualcycleR package.”
   pages = {107584},\
   doi = {10.1016/j.psyneuen.2025.107584},\
 }
+
+Nagpal A, Eisenlohr-Moul T (2026). *menstrualcycleR: Phase-Aligned Cycle
+Time Scaling (PACTS) and Menstrual Cycle Analysis*. R package version
+1.1.2, <https://CRAN.R-project.org/package=menstrualcycleR>.
+
+@Manual{,\
+  title = {menstrualcycleR: Phase-Aligned Cycle Time Scaling (PACTS) and Menstrual Cycle Analysis},\
+  author = {Anisha Nagpal and Tory Eisenlohr-Moul},\
+  year = {2026},\
+  note = {R package version 1.1.2},\
+  url = {https://CRAN.R-project.org/package=menstrualcycleR},\
+}

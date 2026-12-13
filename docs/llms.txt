@@ -7,10 +7,17 @@ predictor.
 
 ## Install
 
+From CRAN (<https://CRAN.R-project.org/package=menstrualcycleR>),
+vignettes included:
+
 \
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"eisenlohrmoullab/menstrualcycleR"``, build_vignettes ``=`` ``TRUE``)`\
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"menstrualcycleR"``)`\
 [`library`](https://rdrr.io/r/base/library.html)`(`[`menstrualcycleR`](https://menstrualcycler.clearlabresearch.com/)`)`
+
+The development version is on GitHub:
+
+\
+`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"eisenlohrmoullab/menstrualcycleR"``, build_vignettes ``=`` ``TRUE``)`
 
 ## Quick start
 

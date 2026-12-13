@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">menstrualcycleR</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -39,6 +39,13 @@
       <small>Source: <a href="https://github.com/eisenlohrmoullab/menstrualcycleR/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.1.2" id="menstrualcycler-112">menstrualcycleR 1.1.2<a class="anchor" aria-label="anchor" href="#menstrualcycler-112"></a></h2>
+<p>Documentation and test changes only. No scaled cycle-time value changes and no exported function changes behavior.</p>
+<p><strong>Install instructions point at CRAN.</strong> The README, the “Getting Started” vignette, the package help page (<code><a href="../reference/menstrualcycleR-package.html">?menstrualcycleR</a></code>) and the visual explainer now install with <code>install.packages("menstrualcycleR")</code> and link CRAN’s canonical page, <a href="https://CRAN.R-project.org/package=menstrualcycleR" class="external-link uri">https://CRAN.R-project.org/package=menstrualcycleR</a>. The GitHub version is still listed, as the development version. The README gains a CRAN badge and a shorter front page.</p>
+<p><strong>Faster checks.</strong> One test file, <code>test_cycledata_special.R</code>, ran <code><a href="../reference/pacts_scaling.html">pacts_scaling()</a></code> on the same dataset about 32 times, mostly with identical settings. It now runs each distinct setting once and reuses the result. The file went from 13.7 to 5.6 seconds locally; the same 94 checks run and none is skipped.</p>
+<p><strong>Use of AI coding tools.</strong> Claude Code helped make both changes and drafted this entry. Dr. Eisenlohr-Moul reviewed and approved each one.</p>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.1.1" id="menstrualcycler-111">menstrualcycleR 1.1.1<a class="anchor" aria-label="anchor" href="#menstrualcycler-111"></a></h2><p class="text-muted">CRAN release: 2026-11-08</p>
 <p>CRAN resubmission. Three changes, all requested by the CRAN reviewer on 2026-10-10; no scaled cycle-time value changes and no exported function changes behaviour.</p>
