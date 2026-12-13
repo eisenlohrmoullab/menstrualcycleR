@@ -18,3 +18,12 @@ bibentry(
   pages    = "107584",
   doi      = "10.1016/j.psyneuen.2025.107584"
 )
+
+bibentry(
+  bibtype = "Manual",
+  title   = "menstrualcycleR: Phase-Aligned Cycle Time Scaling (PACTS) and Menstrual Cycle Analysis",
+  author  = c(person("Anisha", "Nagpal"), person("Tory", "Eisenlohr-Moul")),
+  year    = "2026",
+  note    = paste("R package version", meta$Version),
+  url     = "https://CRAN.R-project.org/package=menstrualcycleR"
+)

@@ -1,5 +1,29 @@
 # Changelog
 
+## menstrualcycleR 1.1.2
+
+Documentation and test changes only. No scaled cycle-time value changes
+and no exported function changes behavior.
+
+**Install instructions point at CRAN.** The README, the “Getting
+Started” vignette, the package help page
+([`?menstrualcycleR`](https://menstrualcycler.clearlabresearch.com/reference/menstrualcycleR-package.md))
+and the visual explainer now install with
+`install.packages("menstrualcycleR")` and link CRAN’s canonical page,
+<https://CRAN.R-project.org/package=menstrualcycleR>. The GitHub version
+is still listed, as the development version. The README gains a CRAN
+badge and a shorter front page.
+
+**Faster checks.** One test file, `test_cycledata_special.R`, ran
+[`pacts_scaling()`](https://menstrualcycler.clearlabresearch.com/reference/pacts_scaling.md)
+on the same dataset about 32 times, mostly with identical settings. It
+now runs each distinct setting once and reuses the result. The file went
+from 13.7 to 5.6 seconds locally; the same 94 checks run and none is
+skipped.
+
+**Use of AI coding tools.** Claude Code helped make both changes and
+drafted this entry. Dr. Eisenlohr-Moul reviewed and approved each one.
+
 ## menstrualcycleR 1.1.1
 
 CRAN release: 2026-11-08

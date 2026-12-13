@@ -280,20 +280,15 @@ The dataset should include the following columns:
 
 ## Installation of the `menstrualcycleR` package
 
-Currently the `menstrualcycleR` package is hosted on the Eisenlohr-Moul
-Lab’s (CLEAR Lab: Clarifying the Endocrinology of Acute Risk) GitHub
-repository.
-
-To install it from GitHub, install and load the package `remotes` by
-running:
+`menstrualcycleR` is on CRAN
+(<https://CRAN.R-project.org/package=menstrualcycleR>). Install and load
+it by running:
 
 \
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"menstrualcycleR"``)`
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`remotes`](https://remotes.r-lib.org)`)`
-
-then install and load the `menstrualcycleR` package by running:
+The development version, maintained by the Eisenlohr-Moul Lab (CLEAR
+Lab: Clarifying the Endocrinology of Acute Risk), is on GitHub:
 
 \
 `remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"eisenlohrmoullab/menstrualcycleR"``)`

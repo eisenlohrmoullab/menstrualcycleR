@@ -18,11 +18,11 @@ example, including GAMM modeling of the resulting cycle-time variables,
 see the "Getting Started" vignette:
 [`vignette("menstrualcycleR-overview", package = "menstrualcycleR")`](https://menstrualcycler.clearlabresearch.com/articles/menstrualcycleR-overview.md),
 or the hosted copy at
-<https://menstrualcycler.clearlabresearch.com/articles/menstrualcycleR-overview.html>
-– installing via
-[`remotes::install_github()`](https://remotes.r-lib.org/reference/install_github.html)
-does not build vignettes locally unless you pass
-`build_vignettes = TRUE`.
+<https://menstrualcycler.clearlabresearch.com/articles/menstrualcycleR-overview.html>.
+The CRAN release (<https://CRAN.R-project.org/package=menstrualcycleR>)
+includes the vignettes; the GitHub development version builds them only
+when installed with
+`remotes::install_github(..., build_vignettes = TRUE)`.
 
 For a visual explainer of *why* PACTS realigns cycles the way it does,
 see <https://menstrualcycler.clearlabresearch.com/pacts-explainer.html>.
