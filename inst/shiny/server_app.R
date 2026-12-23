@@ -568,67 +568,18 @@ server <- function(input, output, session) {
   
   # CPASS Section
   # ---- CPASS Helper Function ----
+  source("cpass_helpers.R", local = TRUE)
   #defining cpass_data as a reactive val
   cpass_data <- reactiveVal()
   cpass_results <- reactiveVal()
-  add_cpass_count <- function(data, days_before = 8, days_after = 10) {
-    # Step 1: Identify each menses start (first day per episode)
-    menses_rows <- data %>%
-      dplyr::arrange(id, date) %>%
-      dplyr::group_by(id) %>%
-      dplyr::mutate(menses_index = cumsum(menses == 1)) %>%
-      dplyr::ungroup() %>%
-      dplyr::filter(menses == 1) %>%
-      dplyr::group_by(id, menses_index) %>%
-      dplyr::slice(1) %>%
-      dplyr::ungroup() %>%
-      dplyr::select(id, menses_index, menses_date = date)
-    
-    # Step 2: For each menses window, label +/- days with its index
-    cpass_labeled <- purrr::map_dfr(seq_len(nrow(menses_rows)), function(i) {
-      m_row <- menses_rows[i, ]
-      data %>%
-        dplyr::filter(
-          id == m_row$id,
-          date >= m_row$menses_date - days_before,
-          date <= m_row$menses_date + days_after
-        ) %>%
-        dplyr::mutate(cpass_count = m_row$menses_index)
-    })
-    
-    # Step 3: Join back to full data
-    result <- data %>%
-      dplyr::left_join(
-        cpass_labeled %>% dplyr::select(id, date, cpass_count),
-        by = c("id", "date")
-      )
-    
-    return(result)
-  }
-  
-  
-  
-  
 
   cpass_process <- function(dataframe, symptom_map, id_number) {
     dataframe <- dataframe %>%
       dplyr::mutate(subject = id, cycle = cpass_count)
 
-    cycleCount <- function(x) {
-      inds <- which(x == 1)
-      if (!length(inds)) return(rep(NA_real_, length(x)))
-      num <- lapply(inds, function(i) {
-        num <- seq_along(x) - i
-        num[num >= 0] <- num[num >= 0] + 1
-        num[num < -7 | num > 10] <- NA
-        num
-      })
-      do.call(coalesce, num)
-    }
-
     dataframe <- dataframe %>%
       dplyr::group_by(id) %>%
-      dplyr::mutate(day = cycleCount(menses)) %>%
+      dplyr::mutate(day = cycleCount(menses, date)) %>%
       dplyr::ungroup()
 
     df1_long <- dataframe %>%
